@@ -1,0 +1,300 @@
+/* custom property */
+:root {
+    --accent-color: #800000;
+    --gradient-color: #f6bb73;
+
+    --light_menu: white;
+    --mid_menu: antiquewhite;
+    --dark_menu: black;
+}
+
+/* reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* default styles */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: calc(15px + .2vw);
+    width: min(80%, 1024px);
+    line-height: 1.5;
+    margin: auto;
+    border: 2px solid var(--accent-color);
+}
+h1, h2, h3, p, ul {
+    padding: .25em 0;
+}
+a:hover, a:focus{
+    font-style: italic;
+    color: var(--accent-color);
+}
+h1 {
+    font-size: 150%;
+}
+h2 {
+    font-size: 130%;
+    color: var(--accent-color);
+}
+h3 {
+    font-size: 105%;
+}
+ul {
+    margin-left: 2em;
+}
+
+/* the styles for the header */
+/* making mobile first changes */
+header {
+    text-align: center;  /* #37- set the text centered */
+    line-height: 1.2;
+    border-bottom: 2px solid var(--accent-color);
+    background-image: linear-gradient(
+            30deg, var(--gradient-color) 0%, white 30%, white 65%, var(--gradient-color) 100%);
+    & h2 {
+        font-size: 175%;
+        padding: .5em 0 0 0;
+    }
+    & h3 {
+        font-size: 130%;
+        font-style: italic;
+        padding-bottom: 1em;
+    }
+    & img {
+        display: none;  /* # 37: dont display on mobile */
+    }
+}
+
+/* the styles for the main content */
+main {
+    display: flex;
+    flex-direction: column-reverse;  /* # 7: add flex-direction */
+    padding: 0 1em 1em;
+    & blockquote {
+        font-style: italic;
+        padding-left: 1em;
+    }
+    & h3 + img { /* speaker images */
+        width: clamp(40px, 50%, 75px);
+        border: 4px double var(--accent-color);
+        border-radius: 10px;
+    }
+}
+
+/* the styles for the section */
+section {
+    /* #8: get rid of flex-basis     flex-basis: 75%;*/
+    padding-left: .5em;
+    border-bottom: 2px solid var(--accent-color);  /* #10: add border */
+    & img {
+        width: clamp(100px, 50%, 250px);
+        float: right;
+        margin: 0 1em .25em;
+    }
+}
+
+/* the styles for the aside */
+aside {
+    /* #8: remove flex-basis flex-basis: 25%;*/
+    padding-right: .5em;
+}
+
+/* the styles for the footer */
+footer {
+    background-color: var(--accent-color);
+    & p {
+        text-align: center;
+        color: white;
+        padding: 1em 0;
+    }
+}
+
+/* CSS class */
+.featured {
+    border-top: 2px solid var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding: .5em 0 1em;
+}
+.speaker {
+    & h1 {
+        color: var(--accent-color);
+    }
+    & h2 {
+        color: black;
+    }
+    & p {
+        padding: .5em 0;
+    }
+}
+.large {
+    font-size: 125%;
+}
+
+/* styles for the navigation */
+.navbar {
+    position: relative;  /* #16: relative */
+    background-color: var(--accent-color);
+    & a {
+        display: block;
+        padding: 1em;
+        text-decoration: none;
+        margin: 0 2px 2px 0;  /* #33: change size */
+    }
+    & a:link, a:visited {
+        color: var(--light_menu);
+    }
+    & a:hover, a:focus, a.current {
+        background-color: var(--mid_menu);
+        color: var(--dark_menu);
+    }
+    & ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+}
+
+/* mobile menu */
+.menu {
+    position: absolute;  /* # 17: absolute */
+    left: 0;             /* #17: left 0 */
+    background-color: var(--accent-color);  /* #17: give border accent color */
+    width: 40%;          /* #17: width 40% */
+    display: none;       /* #17 made display none */
+    & li {
+        text-align: left;
+    }
+}
+
+/* #18 menu button style */
+.menu-btn {
+    display: block;
+    color: var(--light_menu);
+    font-size: 1.5em;
+    padding: 1em;
+    text-decoration: none;
+    background-color: var(--accent-color);
+}
+
+/* #18: add hamburger */
+.menu-btn::before {
+    content: "☰";
+}
+
+/* #19: hide checkbox */
+#menu-toggle {
+    display: none;
+}
+
+/* #20: displays the menu when checked */
+#menu-toggle:checked ~ .menu {
+    display: block;
+}
+
+/* #20: make the symbol an X when checked */
+#menu-toggle:checked ~ .menu-btn::before {
+    content: "X";
+}
+
+/* #26: submenu styles for mobile */
+
+.submenu {
+    position: relative;
+    & small { display: none; }
+    & > a::after {
+        content: " ▶";  /* #29: right triangle for mobile */
+    }
+}
+
+.dropdown {
+    position: absolute;
+    top: 0;            /*#30: top 0 */
+    left: 100%;        /* #30: left at 100% */
+    width: 100%;       /* 30: width 100% */
+    background-color: var(--accent-color);
+    color: var(--light_menu);
+    display: none;
+    & > li a { margin: 2px; }  /* #33 make margin 2px */
+}
+
+.submenu:hover > .dropdown {
+    display: block;
+}
+
+/* #3: add media query */
+@media screen and (min-width: 918px) {
+    main {
+        flex-direction: row; /* #5: make row and delete the rest */
+    }
+    section {
+        flex-basis: 75%;      /* #6: keep flex-basis */
+        border-bottom: none;  /* #10: remove border for desktop */
+    }
+
+    aside {
+        flex-basis: 25%;  /* #6: keep flex-basis */
+    }
+
+    header {
+        text-align: left;  /* #36: left for desktop */
+        & img {
+            display: block;  /* #36: block display */
+            width: clamp(40px, 15%, 80px);
+            float: left;
+            margin: .75em 1em;
+        }
+    }
+}
+
+/* #11: add media query */
+@media screen and (min-width: 660px) {
+
+    .menu {
+        display: flex;     /* #14: get rid of flex-wrap */
+        position: relative;  /* #14 make relative */
+        width: 100%;       /* #14: width 100% */
+        & li {
+            flex-basis: 20%;
+            text-align: center;
+        }
+        /* #32: the rules*/
+        & > li:first-child a { margin-left: 0; }
+        & > li:last-child a { margin-right: 0; }
+    }
+
+    /* #15: hide menu on big screen */
+    .menu-btn {
+        display: none;
+    }
+
+    .navbar {
+        & a {
+            margin: 0 1px 2px;  /* #32: only keep margin */
+        }
+    }
+
+    .submenu {
+        & small {
+            display: inline;  /* #27 display small element inline */
+            margin-left: .25em;
+        }
+        & > a::after {
+            content: "";  /* #27: dont show triangle */
+        }
+    }
+
+    .dropdown {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: auto;      /* #28: auto */
+        & > li a { margin: 0 2px 2px; }
+    }
+
+    /* #27: add downarrow for submenu */
+    .submenu small::after {
+        content: "▼";
+    }
+}
